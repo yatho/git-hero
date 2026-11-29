@@ -29,7 +29,7 @@ This repository contains two complementary approaches to learning Git:
 | [13-cherry-pick](examples/13-cherry-pick/)               | -               | Select specific commits           |
 | [14-submodules](examples/14-submodules/)                 | Plugin System   | Version-pinned dependencies       |
 | [15-subtree](examples/15-subtree/)                       | Main App        | Simpler alternative to submodules |
-| [16-filter-branch](examples/16-filter-branch/)           | -               | History rewriting                 |
+| [16-filter-branch](examples/16-filter-branch/)           | -               | Slim down a heavy repository      |
 | [17-rerere](examples/17-rerere/)                         | -               | Reuse conflict resolutions        |
 | [18-checkout](examples/18-checkout/)                     | -               | File-level checkout operations    |
 | [19-sparse-checkout](examples/19-sparse-checkout/)       | -               | Partial repository checkout       |

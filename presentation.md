@@ -23,7 +23,7 @@ Les durées indiquées sont des estimations calculées depuis chaque script (ét
 | --- | --- | --- |
 | Débutante ou mixte | 13 cherry-pick · 15 subtree · 14 submodules · 17 rerere | 2 à 7 min chacune |
 | Devs confirmés | 25 archéologie · 12 worktree + agents IA · 09 bisect · 02 merge | 6 à 13 min chacune |
-| Lead / ops | 27 secret poussé · 16 filter-branch | 5 à 11 min chacune |
+| Lead / ops | 27 secret poussé · 16 alléger un dépôt trop lourd | 5 à 11 min chacune |
 
 Trop longues pour la scène en l'état (plus de 10 min) : 03, 07, 08, 10, 11 et 18 à 24. Les garder pour le README, ou préparer une version courte avant de les jouer.
 
@@ -296,7 +296,7 @@ git bisect reset              # Terminer et revenir à HEAD
 
 ---
 
-### 10 - LOG : Recherche avancée dans l'historique (13-22 min)
+### 10 - LOG : Recherche avancée dans l'historique (11-19 min)
 
 **Application :** Git History Search
 
@@ -304,8 +304,9 @@ git bisect reset              # Terminer et revenir à HEAD
 
 **Apprentissage :**
 - Filtrer par auteur, date, message
-- Chercher dans le code modifié
+- Chercher dans les diffs avec `-G`
 - Créer des requêtes complexes
+- `-S`, `-L` et `--follow` sont dans la démo 25 (archéologie)
 
 **Commandes clés :**
 ```bash
@@ -318,14 +319,12 @@ git log --since="2024-01-01" --until="2024-12-31"
 git log --grep="fix" -i
 git log --grep="CRITICAL\|URGENT"
 
-# Recherche dans le code
-git log -S "functionName"         # Chercher ajout/suppression
-git log -G "regex.*pattern"       # Chercher avec regex
-git log -S "text" -p              # Montrer les changements
+# Recherche dans les diffs
+git log -G "priority"             # Lignes ajoutées ou retirées qui matchent
+git log -G "priority" -p          # Montrer les changements
 
 # Fichiers spécifiques
 git log -- app.js
-git log --follow -- oldname.js    # Suivre les renommages
 
 # Entre tags/commits
 git log v1.0.0..v2.0.0
@@ -335,7 +334,6 @@ git log --pretty=format:"%h - %an, %ar : %s"
 ```
 
 **Cas pratiques :**
-- Trouver quand un bug a été introduit
 - Générer un changelog
 - Voir qui a travaillé sur quoi
 
@@ -452,11 +450,13 @@ git cherry-pick --abort             # Abandonner
 - Plus simple que submodules, pas de --recursive
 - `git subtree add/pull/push --prefix`
 
-**16 - FILTER-BRANCH** : Réécrire l'historique (5-8 min)
-- Application : Logger
-- Supprimer fichiers/secrets de tout l'historique
+**16 - FILTER-BRANCH** : Alléger un dépôt trop lourd (5-8 min)
+- Application : Logger, avec un log de 2 Mo commité par erreur
+- Trouver les objets les plus lourds (`rev-list --objects | cat-file --batch-check`), retirer le fichier de tout l'historique
+- Pourquoi la taille ne baisse pas : `refs/original` et le reflog, puis `gc --prune=now`
 - ⚠️ Destructif, uniquement sur branches non partagées
-- Alternative moderne : `git filter-repo`
+- Alternative moderne : `git filter-repo --analyze`, `--strip-blobs-bigger-than`
+- Un secret commité, c'est la démo 27
 
 **17 - RERERE** : Réutiliser résolutions de conflits (5-7 min)
 - Application : Recipe Book
@@ -477,8 +477,9 @@ git cherry-pick --abort             # Abandonner
 **20 - PATCH** : Échanger des commits sans forge (13-22 min)
 - `git format-patch`, `git apply --stat` / `--check`, `git am`
 
-**21 - BLAME** : Qui a écrit cette ligne, vraiment ? (11-19 min)
-- `git blame -L`, `-w`, `-C`, `.git-blame-ignore-revs`
+**21 - BLAME** : Qui a écrit cette ligne, vraiment ? (9-15 min)
+- `git blame -L 13,20`, `--ignore-rev`, `.git-blame-ignore-revs`, blame à un commit donné
+- `-w`, `-L :fonction` et `-C -C` sont dans la démo 25
 
 **22 - GREP** : Chercher dans le code suivi, et dans le passé (13-21 min)
 - `git grep -n`, `--and`, recherche dans un tag
@@ -495,6 +496,7 @@ git cherry-pick --abort             # Abandonner
 
 **25 - ARCHÉOLOGIE** : Qui a cassé `calculateTotal`, et quand ? (6-9 min)
 - `git log -L :fonction:fichier`, `git log -S`, `git blame -w -C -C`, `git log --follow`
+- Seule démo qui montre ces commandes : 10 et 21 renvoient ici
 
 **26 - SOUS LE CAPOT** : Un commit est une photo, une branche un fichier de 41 octets (6-10 min)
 - `cat .git/HEAD`, `git cat-file -p`, `git hash-object`, stash = commits, aperçu de Git 3.0 (SHA-256, reftable)

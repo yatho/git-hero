@@ -33,15 +33,6 @@ EOF
 
 git add . && git commit -m "feat: initial logger"
 
-# Accidentally commit config with fake API key
-cat > config.json << 'EOF'
-{
-  "apiKey": "FAKE_API_KEY_demo-not-real-12345",
-  "endpoint": "https://api.example.com"
-}
-EOF
-git add config.json && git commit -m "feat: add configuration"
-
 # Accidentally commit large log file
 mkdir -p logs
 # Random bytes: Git cannot compress them, so the file really weighs 2 MB in .git
@@ -55,4 +46,4 @@ git add logger.js && git commit -m "feat: improve logging"
 # Pack everything so that "git count-objects" shows a realistic size-pack
 git gc -q
 
-echo "✅ Setup complete! Large file and secrets in history. Run ./demo.sh"
+echo "✅ Setup complete! A 2 MB file is stuck in history. Run ./demo.sh"

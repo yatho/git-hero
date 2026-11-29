@@ -83,21 +83,12 @@ echo
 pause
 
 # -------------------------
-announce "📝 5. Searching Code Changes with -S and -G"
+announce "📝 5. Searching Code Changes with -G"
 
-info "Find commits that added or removed 'validateTodoText':"
-run "git log --oneline -S 'validateTodoText'"
-echo
-pause
-
-info "Find commits that changed 'priority' (with regex):"
+info "Find commits whose diff adds or removes a line matching 'priority':"
 run "git log --oneline -G 'priority'"
 echo
-pause
-
-info "Show the actual changes for 'completed' field:"
-run "git log --oneline -S 'completed' -p"
-echo "(Showing with -p to see the patch)"
+info "When did a given string appear? That's git log -S, shown in 25-archeology"
 echo
 pause
 
@@ -213,20 +204,7 @@ echo
 pause
 
 # -------------------------
-announce "🔍 12. Full-Text Search in Commit Contents"
-
-info "Search for 'memory leak' in commit messages:"
-run "git log --oneline --all --grep='memory leak' -i"
-echo
-pause
-
-info "Find when 'createdAt' was added to code:"
-run "git log --oneline -S 'createdAt' --source --all"
-echo
-pause
-
-# -------------------------
-announce "💡 13. Useful Aliases"
+announce "💡 12. Useful Aliases"
 
 echo "You can create git aliases for common searches:"
 echo
@@ -239,31 +217,24 @@ echo "Then use: git today, git features, git fixes, git lg"
 pause
 
 # -------------------------
-announce "🚀 14. Pro Tips"
+announce "🚀 13. Pro Tips"
 
-echo "1. Use --follow to track file renames:"
-echo "   git log --follow -- oldfile.js"
-echo
-echo "2. Search in all branches:"
+echo "1. Search in all branches:"
 echo "   git log --all --grep='pattern'"
 echo
-echo "3. Combine -S with --all to search entire history:"
-echo "   git log --all -S 'functionName'"
-echo
-echo "4. Use --reverse to see oldest commits first:"
+echo "2. Use --reverse to see oldest commits first:"
 echo "   git log --oneline --reverse"
 echo
-echo "5. Find commits that touched specific lines:"
-echo "   git log -L 10,20:app.js"
-echo
-echo "6. Use --first-parent to follow main branch only:"
+echo "3. Use --first-parent to follow main branch only:"
 echo "   git log --first-parent --oneline"
+echo
+echo "4. Code archaeology (-S, -L :function:file, --follow): see 25-archeology"
 pause
 
 # End demo
 end_demo \
   "git log --grep to search commit messages" \
-  "git log -S 'text' to find when code was added/removed" \
+  "git log -G 'regex' to find diffs matching a pattern" \
   "git log --author to filter by contributor" \
   "Combine filters: --since, --until, --grep, --author, -- file" \
   "Use custom formats with --pretty for better readability"

@@ -28,7 +28,7 @@ Perfect for learning, teaching, and presenting at conferences!
 | # | Feature | App | Key Learning | Time |
 |---|---------|-----|--------------|------|
 | 09 | [Bisect](./09-bisect/) | Number Guesser | Find bugs automatically with binary search | 7-11 min |
-| 10 | [Log](./10-log/) | History Search | Search and filter git history | 13-22 min |
+| 10 | [Log](./10-log/) | History Search | Search and filter git history | 11-19 min |
 | 11 | [Diff](./11-diff/) | Diff Viewing | Master viewing changes | 11-19 min |
 
 ### Block 4: Advanced Workflows
@@ -38,7 +38,7 @@ Perfect for learning, teaching, and presenting at conferences!
 | 13 | [Cherry-pick](./13-cherry-pick/) | Weather CLI | Select specific commits across branches | 2-3 min |
 | 14 | [Submodules](./14-submodules/) | Plugin System | Version-pin external dependencies | 4-6 min |
 | 15 | [Subtree](./15-subtree/) | Shared Utils | Simpler alternative to submodules | 3-5 min |
-| 16 | [Filter-branch](./16-filter-branch/) | Logger | Rewrite history to remove files/secrets | 5-8 min |
+| 16 | [Filter-branch](./16-filter-branch/) | Logger | Slim down a repository that grew too big | 5-8 min |
 | 17 | [Rerere](./17-rerere/) | Recipe Book | Reuse recorded conflict resolutions | 5-7 min |
 | 18 | [Checkout](./18-checkout/) | File Operations | Legacy file-level operations | 7-12 min |
 
@@ -47,7 +47,7 @@ Perfect for learning, teaching, and presenting at conferences!
 |---|---------|-----|--------------|------|
 | 19 | [Sparse-checkout](./19-sparse-checkout/) | Monorepo | Check out only what you need | 12-20 min |
 | 20 | [Patch](./20-patch/) | - | Create and apply patches | 13-22 min |
-| 21 | [Blame](./21-blame/) | Calculator | Track line-by-line history | 11-19 min |
+| 21 | [Blame](./21-blame/) | Calculator | Track line-by-line history, skip formatting commits | 9-15 min |
 | 22 | [Grep](./22-grep/) | - | Search code in the repository | 13-21 min |
 | 23 | [Range-diff](./23-range-diff/) | - | Compare two versions of a branch | 9-15 min |
 | 24 | [Bundle](./24-bundle/) | - | Offline repository transfer | 12-20 min |
@@ -173,7 +173,7 @@ Power user features:
 2. **[13-cherry-pick](./13-cherry-pick/)** - Selective commits (3 min)
 3. **[14-submodules](./14-submodules/)** - Version dependencies (quick mention)
 4. **[15-subtree](./15-subtree/)** - Simpler submodules (quick mention)
-5. **[16-filter-branch](./16-filter-branch/)** - History rewriting (quick mention)
+5. **[16-filter-branch](./16-filter-branch/)** - Slim down a heavy repository (quick mention)
 
 ### Complete Tour (60 minutes)
 All 27 examples in the thematic order for comprehensive coverage.

@@ -53,7 +53,7 @@ run "git blame -L 13,20 calculator.js"
 pause
 
 info "These are the divide function lines"
-echo "Notice: Alice added the zero check, Carol added the original function"
+echo "Notice: the zero check is credited to DevOps Bot, yet Alice wrote it. Why?"
 pause
 
 # -------------------------
@@ -70,17 +70,7 @@ echo "This makes blame less useful - we see the formatter, not the original auth
 pause
 
 # -------------------------
-announce "6. Ignore Whitespace Changes"
-
-info "Use -w to ignore whitespace-only changes:"
-run "git blame -w calculator.js"
-pause
-
-info "Now we see the REAL authors who wrote the logic!"
-pause
-
-# -------------------------
-announce "7. Ignore Specific Commits"
+announce "6. Ignore Specific Commits"
 
 info "For bulk formatting commits, use --ignore-rev:"
 FORMAT_COMMIT=$(cat .formatting-commit)
@@ -88,10 +78,11 @@ echo "Format commit: $FORMAT_COMMIT"
 pause
 
 run "git blame --ignore-rev $FORMAT_COMMIT calculator.js"
+success "DevOps Bot is gone: the real authors get their lines back"
 pause
 
 # -------------------------
-announce "8. Permanent Ignore File"
+announce "7. Permanent Ignore File"
 
 info "For team-wide ignore, create .git-blame-ignore-revs:"
 echo "$FORMAT_COMMIT" > .git-blame-ignore-revs
@@ -108,14 +99,14 @@ run "git blame calculator.js"
 pause
 
 # -------------------------
-announce "9. Show Full Commit SHA"
+announce "8. Show Full Commit SHA"
 
 info "Use -l for full SHA (useful for scripts):"
 run "git blame -l calculator.js | head -10"
 pause
 
 # -------------------------
-announce "10. Different Date Formats"
+announce "9. Different Date Formats"
 
 info "Relative dates:"
 run "git blame --date=relative calculator.js"
@@ -126,34 +117,7 @@ run "git blame --date=short calculator.js"
 pause
 
 # -------------------------
-announce "11. Blame a Function"
-
-info "Blame a specific function by name:"
-run "git blame -L :divide calculator.js"
-pause
-
-info "This finds the function and shows only those lines!"
-pause
-
-# -------------------------
-announce "12. Detect Moved/Copied Code"
-
-info "Use -M to detect moved lines within file:"
-echo "$ git blame -M calculator.js"
-pause
-
-info "Use -C to detect copied lines from other files:"
-echo "$ git blame -C calculator.js"
-pause
-
-info "Use -C -C -C to be even more aggressive:"
-echo "$ git blame -C -C -C calculator.js"
-echo
-echo "This is useful when code is refactored between files"
-pause
-
-# -------------------------
-announce "13. Blame at Specific Commit"
+announce "10. Blame at Specific Commit"
 
 info "See blame at an earlier point in time:"
 EARLY_COMMIT=$(git log --oneline | tail -3 | head -1 | awk '{print $1}')
@@ -162,7 +126,7 @@ run "git blame $EARLY_COMMIT -- calculator.js"
 pause
 
 # -------------------------
-announce "14. Combine with Log"
+announce "11. Combine with Log"
 
 info "Found a suspicious line? Dig deeper:"
 echo
@@ -176,7 +140,7 @@ run "git show --stat $COMMIT"
 pause
 
 # -------------------------
-announce "15. Practical Workflow"
+announce "12. Practical Workflow"
 
 echo "Debugging a bug? Here's the workflow:"
 echo
@@ -196,7 +160,7 @@ echo "5. Ask the author if needed!"
 pause
 
 # -------------------------
-announce "16. IDE Integration"
+announce "13. IDE Integration"
 
 echo "Most IDEs have built-in blame (git lens):"
 echo
@@ -211,17 +175,13 @@ echo "  - Inline annotations"
 pause
 
 # -------------------------
-announce "17. Key Commands Summary"
+announce "14. Key Commands Summary"
 
 echo "# Basic blame"
 echo "$ git blame file.js"
 echo
-echo "# Ignore whitespace"
-echo "$ git blame -w file.js"
-echo
 echo "# Specific lines"
 echo "$ git blame -L 10,20 file.js"
-echo "$ git blame -L :functionName file.js"
 echo
 echo "# Ignore formatting commits"
 echo "$ git blame --ignore-rev abc123 file.js"
@@ -230,6 +190,8 @@ echo
 echo "# Different date formats"
 echo "$ git blame --date=relative file.js"
 echo "$ git blame --date=short file.js"
+echo
+echo "# -w, -L :function and code moved between files (-C -C): see 25-archeology"
 pause
 
 # Cleanup
@@ -239,7 +201,7 @@ git config --unset blame.ignoreRevsFile 2>/dev/null || true
 # End demo
 end_demo \
   "git blame shows who last modified each line" \
-  "Use -w to ignore whitespace-only changes" \
+  "Use --ignore-rev to skip one formatting commit" \
   "Create .git-blame-ignore-revs for bulk format commits" \
-  "Use -L to focus on specific lines or functions" \
+  "Use -L to focus on a range of lines" \
   "Combine with git log/show for full context"

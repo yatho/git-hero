@@ -5,11 +5,13 @@ This demo showcases `git blame`, which shows who last modified each line of a fi
 ## What You'll Learn
 
 1. **Basic Blame** - See who changed each line
-2. **Ignore Whitespace** - Focus on real changes
-3. **Date Ranges** - Blame at specific points in time
-4. **Line Ranges** - Focus on specific sections
-5. **Ignore Commits** - Skip formatting/refactoring commits
-6. **Integration with Log** - Dig deeper into changes
+2. **Line Ranges** - Focus on specific sections
+3. **Ignore Commits** - Skip formatting/refactoring commits, once or for the whole team
+4. **Past Versions** - Blame at a specific commit
+5. **Integration with Log** - Dig deeper into changes
+
+`-w`, `-L :function` and `-C -C` (code moved between files) are shown in
+[25-archeology](../25-archeology/), on a real bug hunt.
 
 ## Key Commands Demonstrated
 
@@ -19,9 +21,6 @@ git blame file.js
 
 # Show email instead of name
 git blame -e file.js
-
-# Ignore whitespace changes
-git blame -w file.js
 
 # Blame specific lines
 git blame -L 10,20 file.js
@@ -106,7 +105,7 @@ abc1234 (John Doe  2024-03-15 10:30 +0100  42) function calculateTotal() {
 ## Important Notes
 
 - Blame shows the **last** person who modified each line
-- Use `-w` to ignore whitespace-only changes
+- Use `-w` to ignore whitespace-only changes (demo: 25-archeology)
 - For bulk reformatting, use `.git-blame-ignore-revs`
 - Combine with `git log -p` to see full change context
 - IDE integrations make blame even more powerful

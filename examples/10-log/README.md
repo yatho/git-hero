@@ -8,7 +8,7 @@ Learn how to effectively search and filter git commit history using `git log` an
 - **Filter by author**: Find commits by specific contributors
 - **Filter by date**: Search commits in date ranges
 - **Search messages**: Use `--grep` to find commits by message content
-- **Search code changes**: Use `-S` and `-G` to find when code was added/removed
+- **Search code changes**: Use `-G` to find diffs matching a pattern (`-S`, `-L` and `--follow` live in [25-archeology](../25-archeology/))
 - **Filter by file**: See history for specific files
 - **Work with tags**: Compare versions and releases
 - **Custom formatting**: Create readable output formats
@@ -90,15 +90,16 @@ git log --grep="#[0-9]+"
 
 ### Search Code Changes
 ```bash
-# Find when text was added/removed (-S)
-git log -S "validateTodoText"
-
-# Find changes matching regex (-G)
-git log -G "priority.*:"
+# Find diffs that add or remove a line matching a regex (-G)
+git log -G "priority"
 
 # Show the actual changes
-git log -S "completed" -p
+git log -G "priority" -p
 ```
+
+When did a string appear, what happened to one function, where did a renamed file
+come from? Those are `git log -S`, `git log -L` and `git log --follow`: see
+[25-archeology](../25-archeology/).
 
 ### Filter by File
 ```bash
@@ -107,9 +108,6 @@ git log -- app.js
 
 # With changes shown
 git log -p -- validation.js
-
-# Follow file renames
-git log --follow -- oldname.js
 ```
 
 ### Work with Tags
@@ -198,32 +196,22 @@ git config --global alias.lg 'log --graph --pretty=format:"%C(yellow)%h%C(reset)
    git log --reverse
    ```
 
-3. **Track specific line changes**: Find commits that changed specific lines
-   ```bash
-   git log -L 10,20:app.js
-   ```
-
-4. **Follow main branch only**: Ignore merged branches
+3. **Follow main branch only**: Ignore merged branches
    ```bash
    git log --first-parent
    ```
 
-5. **Exclude patterns**: Find commits NOT matching a pattern
+4. **Exclude patterns**: Find commits NOT matching a pattern
    ```bash
    git log --grep="pattern" --invert-grep
    ```
 
-6. **Machine-readable output**: For scripts
+5. **Machine-readable output**: For scripts
    ```bash
    git log --pretty=format:"%H,%an,%ad,%s" --date=iso
    ```
 
 ## Common Use Cases
-
-### Find when a bug was introduced
-```bash
-git log -S "buggyFunction" --source --all
-```
 
 ### Find all emergency fixes
 ```bash
@@ -259,7 +247,8 @@ git log --shortstat | grep -E "files? changed"
 ## What's Next?
 
 After mastering git log and grep, explore:
-- **git bisect**: Binary search to find bugs (see examples/01-bisect)
+- **Code archaeology**: `-S`, `-L` and `--follow` (see examples/25-archeology)
+- **git bisect**: Binary search to find bugs (see examples/09-bisect)
 - **git reflog**: Recovery and history of HEAD movements
-- **git blame**: Find who changed each line in a file
+- **git blame**: Find who changed each line in a file (see examples/21-blame)
 - **git diff**: Compare changes between commits
