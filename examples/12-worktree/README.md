@@ -1,6 +1,6 @@
 # 09 - Git Worktree
 > Work on multiple branches simultaneously
-**Time:** 4-5 minutes
+**Time:** about 6-9 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

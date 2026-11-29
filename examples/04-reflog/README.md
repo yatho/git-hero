@@ -2,7 +2,7 @@
 
 > Recover "lost" commits with Git's safety net
 
-**Time:** 3-4 minutes
+**Time:** about 4-6 minutes on stage (estimate: time it in rehearsal)
 
 ## What You'll Learn
 - Reflog tracks all ref changes

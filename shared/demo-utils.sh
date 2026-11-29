@@ -19,6 +19,7 @@ COLOR_SUCCESS='\033[1;32m'     # Green for success
 COLOR_INFO='\033[1;34m'        # Blue for info
 COLOR_WARNING='\033[1;33m'     # Yellow for warnings
 COLOR_ERROR='\033[1;31m'       # Red for errors
+COLOR_BRANCH='\033[0;36m'      # Cyan for the current branch in the prompt
 
 # Prompt prefix
 PROMPT_COLOR="${COLOR_PROMPT}\$ ${COLOR_RESET}"
@@ -33,11 +34,23 @@ fi
 # Core Functions
 # =====================
 
+# Display the prompt, with the current branch of the demo repository: "(main) $ "
+# The branch is only shown for repositories inside the demo folder (not the git-hero repo itself)
+show_prompt() {
+    local top ref
+    top=$(git rev-parse --show-toplevel 2>/dev/null)
+    if [[ -n "$top" && -n "$SCRIPT_DIR" && "$top" == "$SCRIPT_DIR"* ]]; then
+        ref=$(git symbolic-ref --short -q HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
+        [[ -n "$ref" ]] && echo -ne "${COLOR_BRANCH}(${ref})${COLOR_RESET} "
+    fi
+    echo -ne "$PROMPT_COLOR"
+}
+
 # Display text with typewriter effect
 # Usage: typewriter "command text"
 typewriter() {
     local cmd="$1"
-    echo -ne "$PROMPT_COLOR"
+    show_prompt
     for ((i=0; i<${#cmd}; i++)); do
         echo -n "${cmd:$i:1}"
         if [[ "$AUTO_PAUSE" == true ]]; then
@@ -182,6 +195,23 @@ show_current_commit() {
 # Utility Functions
 # =====================
 
+# Check the installed Git version
+# Usage: git_at_least 2.54 && run "git history fixup $SHA"
+git_at_least() {
+    local current
+    current=$(git --version | awk '{print $3}')
+    [[ "$(printf '%s\n%s\n' "$1" "$current" | sort -t. -k1,1n -k2,2n -k3,3n | head -n1)" == "$1" ]]
+}
+
+# Stop the demo early if Git is too old
+# Usage: require_git 2.38
+require_git() {
+    if ! git_at_least "$1"; then
+        error "This demo needs Git $1 or newer (you have $(git --version | awk '{print $3}'))"
+        exit 1
+    fi
+}
+
 # Clear screen with optional header
 # Usage: clear_screen ["Optional header text"]
 clear_screen() {
@@ -273,7 +303,10 @@ end_demo() {
 # =====================
 
 # Export functions for use in other scripts
+export -f show_prompt
 export -f typewriter
+export -f git_at_least
+export -f require_git
 export -f run
 export -f pause
 export -f announce

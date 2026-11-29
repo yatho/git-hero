@@ -93,7 +93,20 @@ cd ../24-bundle
 ./reset.sh
 ./setup.sh
 
-cd ...
+# Block 6: Investigation & safety (new)
+echo ""
+echo "🕵️  Block 6: Investigation & Safety"
+cd ../25-archeology
+./reset.sh
+./setup.sh
+cd ../26-under-the-hood
+./reset.sh
+./setup.sh
+cd ../27-pushed-secret
+./reset.sh
+./setup.sh
+
+cd ../..
 
 echo ""
 echo "✅ All git examples have been reset and set up successfully!"
@@ -104,5 +117,6 @@ echo "  Block 2: Clean History (05-08)"
 echo "  Block 3: Debugging & Investigation (09-11)"
 echo "  Block 4: Advanced Workflows (12-18)"
 echo "  Block 5: Aliens Workflows (19-24)"
+echo "  Block 6: Investigation & Safety (25-27)"
 echo ""
 echo "See presentation.md for the complete presentation guide."

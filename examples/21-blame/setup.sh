@@ -7,7 +7,9 @@ rm -rf .git
 rm -f calculator.js utils.js config.json .git-blame-ignore-revs
 
 # Initialize git repository
-git init
+git init -b main
+# Keep the presenter scripts out of the demo repository
+printf '%s\n' /setup.sh /demo.sh /reset.sh /README.md >> .git/info/exclude
 git config user.name "Alice Developer"
 git config user.email "alice@example.com"
 

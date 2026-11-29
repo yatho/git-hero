@@ -10,7 +10,7 @@ This repository contains two complementary approaches to learning Git:
 
 ### 📚 Simple Examples (`examples/`)
 
-**24 focused demonstrations** - Each example isolates a specific Git feature:
+**27 focused demonstrations** - Each example isolates a specific Git feature:
 
 | Feature                                                  | App             | Key Learning                      |
 | -------------------------------------------------------- | --------------- | --------------------------------- |
@@ -38,6 +38,9 @@ This repository contains two complementary approaches to learning Git:
 | [22-grep](examples/22-grep/)                             | -               | Search code in repository         |
 | [23-range-diff](examples/23-range-diff/)                 | -               | Compare commit ranges             |
 | [24-bundle](examples/24-bundle/)                         | -               | Offline repository transfer       |
+| [25-archeology](examples/25-archeology/)                 | Shopping Cart   | Who broke this function, and when |
+| [26-under-the-hood](examples/26-under-the-hood/)         | -               | Commits, trees, blobs, refs       |
+| [27-pushed-secret](examples/27-pushed-secret/)           | Weather App     | Revoke, rewrite, prevent          |
 
 Each example includes:
 
@@ -156,10 +159,16 @@ Code investigation and review:
 1. **Blame** (21) - Track who changed what
 2. **Grep** (22) - Search code efficiently
 3. **Range-diff** (23) - Review rebased branches
+4. **Code archaeology** (25) - log -L, pickaxe, blame -w -C
+
+### Fundamentals & Safety Track
+
+1. **Under the hood** (26) - What a commit and a branch really are
+2. **Pushed secret** (27) - Revoke, filter-repo, pre-commit hook
 
 ### Complete Tour
 
-All 24 examples in numerical order.
+All 27 examples in numerical order.
 
 ## For Presenters
 
@@ -186,11 +195,11 @@ DELAY_BETWEEN_CHARS=0.05  # Default is 0.09
 
 ```
 git-hero/
-├── examples/              # 24 simple, focused demonstrations
+├── examples/              # 27 simple, focused demonstrations
 │   ├── 01-stash/
 │   ├── 02-merge/
 │   ├── ...
-│   ├── 24-bundle/
+│   ├── 27-pushed-secret/
 │   └── README.md         # Master index
 ├── shared/               # Common utilities
 │   ├── demo-utils.sh    # Shared functions

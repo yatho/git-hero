@@ -10,7 +10,7 @@ rm -f *.bundle
 mkdir -p source-repo
 cd source-repo
 
-git init
+git init -b main
 git config user.name "Demo User"
 git config user.email "yann-thomas@demo.fr"
 

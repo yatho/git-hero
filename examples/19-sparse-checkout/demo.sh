@@ -33,8 +33,8 @@ info "Sparse-checkout lets us check out only specific directories"
 echo "This is essential for large monorepos!"
 pause
 
-info "First, enable sparse-checkout in cone mode (recommended):"
-run "git sparse-checkout init --cone"
+info "First, enable sparse-checkout (cone mode is the default, 'init' is deprecated):"
+run "git sparse-checkout set"
 pause
 
 info "Check the sparse-checkout config:"
@@ -182,8 +182,7 @@ echo "# Clone without checkout (fast)"
 echo "$ git clone --no-checkout https://github.com/company/monorepo.git"
 echo "$ cd monorepo"
 echo
-echo "# Enable sparse-checkout"
-echo "$ git sparse-checkout init --cone"
+echo "# Enable sparse-checkout on the paths you need"
 echo "$ git sparse-checkout set my/needed/paths"
 echo
 echo "# Now checkout"
@@ -215,14 +214,14 @@ echo
 echo "Non-Cone Mode (legacy)"
 echo "  - Supports gitignore patterns (*.md, src/**/*.js)"
 echo "  - More flexible but slower"
-echo "  - Use: git sparse-checkout init (without --cone)"
+echo "  - Use: git sparse-checkout set --no-cone <patterns>"
 pause
 
 # -------------------------
 announce "14. Key Commands Summary"
 
-echo "# Initialize sparse-checkout"
-echo "$ git sparse-checkout init --cone"
+echo "# Enable sparse-checkout (top-level files only)"
+echo "$ git sparse-checkout set"
 echo
 echo "# Set directories (replaces current selection)"
 echo "$ git sparse-checkout set dir1 dir2"

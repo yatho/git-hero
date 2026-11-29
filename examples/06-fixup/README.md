@@ -1,6 +1,6 @@
 # 05 - Git Fixup
 > Mark commits for automatic squashing
-**Time:** 3-4 minutes
+**Time:** about 5-8 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

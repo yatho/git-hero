@@ -1,46 +1,63 @@
 # Git Hero - Simple Examples
 
-18 standalone demonstrations of powerful Git features, each taking 3-5 minutes.
+27 standalone demonstrations of powerful Git features. The Time column is an estimate computed from each script (steps, commands, text): time the demos you keep in rehearsal.
 
 Perfect for learning, teaching, and presenting at conferences!
 
-**Examples are organized by presentation track** - see oral.md for the complete 1-hour presentation guide.
+**Examples are organized by presentation track** - see [presentation.md](../presentation.md) for the complete 1-hour presentation guide.
 
 ## Quick Navigation
 
 ### Block 1: Daily Developer Workflow
 | # | Feature | App | Key Learning | Time |
 |---|---------|-----|--------------|------|
-| 01 | [Stash](./01-stash/) | Email Templates | Save work temporarily without commits | 3-4 min |
-| 02 | [Merge](./02-merge/) | Shopping Cart | Resolve merge conflicts effectively | 3-4 min |
-| 03 | [Restore](./03-restore/) | File Operations | Modern file restoration commands | 4-5 min |
-| 04 | [Reflog](./04-reflog/) | Note Taker | Recover "lost" commits | 3-4 min |
+| 01 | [Stash](./01-stash/) | Email Templates | Save work temporarily without commits | 4-6 min |
+| 02 | [Merge](./02-merge/) | Shopping Cart | Resolve merge conflicts effectively | 8-13 min |
+| 03 | [Restore](./03-restore/) | File Operations | Modern file restoration commands | 11-18 min |
+| 04 | [Reflog](./04-reflog/) | Note Taker | Recover "lost" commits | 4-6 min |
 
 ### Block 2: Clean History
 | # | Feature | App | Key Learning | Time |
 |---|---------|-----|--------------|------|
-| 05 | [Rebase Interactive](./05-rebase-interactive/) | Todo List | Clean up commit history | 4-5 min |
-| 06 | [Fixup](./06-fixup/) | Calculator | Mark commits for automatic squashing | 3-4 min |
-| 07 | [Reset](./07-reset/) | Reset Modes | Understand --soft, --mixed, --hard | 4-5 min |
-| 08 | [Revert](./08-revert/) | Safe Undo | Safely undo commits without rewriting history | 4-5 min |
+| 05 | [Rebase Interactive](./05-rebase-interactive/) | Todo List | Clean up commit history | 3-5 min |
+| 06 | [Fixup](./06-fixup/) | Calculator | Mark commits for automatic squashing | 5-8 min |
+| 07 | [Reset](./07-reset/) | Reset Modes | Understand --soft, --mixed, --hard | 9-15 min |
+| 08 | [Revert](./08-revert/) | Safe Undo | Safely undo commits without rewriting history | 9-15 min |
 
 ### Block 3: Debugging & Investigation
 | # | Feature | App | Key Learning | Time |
 |---|---------|-----|--------------|------|
-| 09 | [Bisect](./09-bisect/) | Number Guesser | Find bugs automatically with binary search | 3-4 min |
-| 10 | [Log](./10-log/) | History Search | Search and filter git history | 4-5 min |
-| 11 | [Diff](./11-diff/) | Diff Viewing | Master viewing changes | 4-5 min |
+| 09 | [Bisect](./09-bisect/) | Number Guesser | Find bugs automatically with binary search | 7-11 min |
+| 10 | [Log](./10-log/) | History Search | Search and filter git history | 13-22 min |
+| 11 | [Diff](./11-diff/) | Diff Viewing | Master viewing changes | 11-19 min |
 
 ### Block 4: Advanced Workflows
 | # | Feature | App | Key Learning | Time |
 |---|---------|-----|--------------|------|
-| 12 | [Worktree](./12-worktree/) | API Docs | Work on multiple branches simultaneously | 4-5 min |
-| 13 | [Cherry-pick](./13-cherry-pick/) | Weather CLI | Select specific commits across branches | 3-4 min |
-| 14 | [Submodules](./14-submodules/) | Plugin System | Version-pin external dependencies | 4-5 min |
-| 15 | [Subtree](./15-subtree/) | Shared Utils | Simpler alternative to submodules | 4-5 min |
-| 16 | [Filter-branch](./16-filter-branch/) | Logger | Rewrite history to remove files/secrets | 4-5 min |
-| 17 | [Rerere](./17-rerere/) | Recipe Book | Reuse recorded conflict resolutions | 4-5 min |
-| 18 | [Checkout](./18-checkout/) | File Operations | Legacy file-level operations | 3-4 min |
+| 12 | [Worktree](./12-worktree/) | API Docs | Work on multiple branches simultaneously | 6-9 min |
+| 13 | [Cherry-pick](./13-cherry-pick/) | Weather CLI | Select specific commits across branches | 2-3 min |
+| 14 | [Submodules](./14-submodules/) | Plugin System | Version-pin external dependencies | 4-6 min |
+| 15 | [Subtree](./15-subtree/) | Shared Utils | Simpler alternative to submodules | 3-5 min |
+| 16 | [Filter-branch](./16-filter-branch/) | Logger | Rewrite history to remove files/secrets | 5-8 min |
+| 17 | [Rerere](./17-rerere/) | Recipe Book | Reuse recorded conflict resolutions | 5-7 min |
+| 18 | [Checkout](./18-checkout/) | File Operations | Legacy file-level operations | 7-12 min |
+
+### Block 5: Alien Workflows
+| # | Feature | App | Key Learning | Time |
+|---|---------|-----|--------------|------|
+| 19 | [Sparse-checkout](./19-sparse-checkout/) | Monorepo | Check out only what you need | 12-20 min |
+| 20 | [Patch](./20-patch/) | - | Create and apply patches | 13-22 min |
+| 21 | [Blame](./21-blame/) | Calculator | Track line-by-line history | 11-19 min |
+| 22 | [Grep](./22-grep/) | - | Search code in the repository | 13-21 min |
+| 23 | [Range-diff](./23-range-diff/) | - | Compare two versions of a branch | 9-15 min |
+| 24 | [Bundle](./24-bundle/) | - | Offline repository transfer | 12-20 min |
+
+### Block 6: Investigation & Safety
+| # | Feature | App | Key Learning | Time |
+|---|---------|-----|--------------|------|
+| 25 | [Code archaeology](./25-archeology/) | Shopping Cart | log -L, pickaxe, blame -w -C, --follow | 6-9 min |
+| 26 | [Under the hood](./26-under-the-hood/) | - | Commits, trees, blobs, refs, Git 3.0 preview | 6-10 min |
+| 27 | [Pushed secret](./27-pushed-secret/) | Weather App | Revoke, filter-repo, pre-commit hook | 7-11 min |
 
 ## Prerequisites
 
@@ -124,7 +141,7 @@ done
 
 ## Presentation Tracks
 
-**NEW:** See [oral.md](../oral.md) for the complete 1-hour presentation guide organized by themes.
+**NEW:** See [presentation.md](../presentation.md) for the complete 1-hour presentation guide organized by themes.
 
 ### Block 1: Daily Developer Workflow (15 minutes)
 Essential Git skills for daily development:
@@ -159,7 +176,7 @@ Power user features:
 5. **[16-filter-branch](./16-filter-branch/)** - History rewriting (quick mention)
 
 ### Complete Tour (60 minutes)
-All 18 examples in the new thematic order for comprehensive coverage.
+All 27 examples in the thematic order for comprehensive coverage.
 
 ### Workshop Format
 Hands-on learning:

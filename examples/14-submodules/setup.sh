@@ -3,7 +3,9 @@ set -e
 cd "$(dirname "$0")"
 rm -rf .git plugins external-repos
 
-git init
+git init -b main
+# Keep the presenter scripts out of the demo repository
+printf '%s\n' /setup.sh /demo.sh /reset.sh /README.md /external-repos/ >> .git/info/exclude
 git config user.name "Demo User"
 git config user.email "yann-thomas@demo.fr"
 git add . && git commit -m "feat: initial app with plugin system"
@@ -14,7 +16,7 @@ mkdir -p external-repos
 # Plugin 1: Math operations
 mkdir -p external-repos/plugin-math
 cd external-repos/plugin-math
-git init
+git init -b main
 cat > index.js << 'EOF'
 module.exports = {
   name: 'Math Plugin',
@@ -30,7 +32,7 @@ cd ../..
 # Plugin 2: String operations
 mkdir -p external-repos/plugin-string
 cd external-repos/plugin-string
-git init
+git init -b main
 cat > index.js << 'EOF'
 module.exports = {
   name: 'String Plugin',

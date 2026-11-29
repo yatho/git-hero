@@ -46,7 +46,7 @@ pause
 announce "3. Verify the Bundle"
 
 info "Verify bundle integrity before transfer:"
-run "git bundle verify bundles/full-repo.bundle"
+run "git -C source-repo bundle verify ../bundles/full-repo.bundle"
 pause
 
 success "Bundle is valid and complete!"
@@ -121,7 +121,7 @@ pause
 announce "8. Verify Incremental Bundle"
 
 info "Incremental bundles need the base commits:"
-run "git bundle verify bundles/update-since-v1.bundle"
+run "git -C source-repo bundle verify ../bundles/update-since-v1.bundle"
 echo
 info "It requires commits from v1.0 to exist"
 pause

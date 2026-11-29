@@ -32,6 +32,10 @@ examples/*/node_modules/
 examples/*/.git/
 examples/*/temp/
 examples/*/external-repos/
+examples/12-worktree-pr/
+examples/12-worktree-agent/
+examples/26-under-the-hood/git3-preview/
+examples/27-pushed-secret/origin.git/
 
 # Example-specific generated files
 examples/*/logs/

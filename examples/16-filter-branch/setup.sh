@@ -2,7 +2,9 @@
 set -e
 cd "$(dirname "$0")"
 rm -rf .git logs config.json
-git init
+git init -b main
+# Keep the presenter scripts out of the demo repository
+printf '%s\n' /setup.sh /demo.sh /reset.sh /README.md >> .git/info/exclude
 git config user.name "Demo User"
 git config user.email "yann-thomas@demo.fr"
 
@@ -42,11 +44,15 @@ git add config.json && git commit -m "feat: add configuration"
 
 # Accidentally commit large log file
 mkdir -p logs
-dd if=/dev/zero of=logs/debug.log bs=1024 count=1024 2>/dev/null
+# Random bytes: Git cannot compress them, so the file really weighs 2 MB in .git
+dd if=/dev/urandom of=logs/debug.log bs=1024 count=2048 2>/dev/null
 git add logs && git commit -m "chore: add debug logs"
 
 # More commits
 echo "// v2" >> logger.js
 git add logger.js && git commit -m "feat: improve logging"
+
+# Pack everything so that "git count-objects" shows a realistic size-pack
+git gc -q
 
 echo "✅ Setup complete! Large file and secrets in history. Run ./demo.sh"

@@ -1,6 +1,6 @@
 # 04 - Interactive Rebase
 > Clean up commit history before merging
-**Time:** 4-5 minutes
+**Time:** about 3-5 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

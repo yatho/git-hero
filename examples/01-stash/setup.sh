@@ -28,7 +28,9 @@ module.exports = { templates, render };
 EOF
 
 rm -rf .git
-git init
+git init -b main
+# Keep the presenter scripts out of the demo repository
+printf '%s\n' /setup.sh /demo.sh /reset.sh /README.md >> .git/info/exclude
 git config user.name "Demo User"
 git config user.email "yann-thomas@demo.fr"
 git add .

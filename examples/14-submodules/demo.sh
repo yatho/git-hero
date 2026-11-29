@@ -1,6 +1,10 @@
 #!/bin/bash
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/../../shared/demo-utils.sh"
+cd "$SCRIPT_DIR"
+
+# The plugins live in local folders: allow the file:// transport for this demo only
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=protocol.file.allow GIT_CONFIG_VALUE_0=always
 
 start_demo "Git Submodules" "Version-pin external dependencies"
 
@@ -19,11 +23,26 @@ info "Each submodule is a separate git repository"
 pause
 
 announce "🔄 4. Update a Submodule"
-echo "cd plugins/math && git pull"
-cd plugins/math && git pull || true
-cd ../..
+info "Meanwhile, the math plugin team releases v1.1 (adds divide)..."
+(
+  cd external-repos/plugin-math
+  cat > index.js << 'EOF2'
+module.exports = {
+  name: 'Math Plugin',
+  add: (a, b) => a + b,
+  subtract: (a, b) => a - b,
+  multiply: (a, b) => a * b,
+  divide: (a, b) => a / b
+};
+EOF2
+  git add index.js && git commit -q -m "feat: add divide (v1.1)" && git tag v1.1
+)
+run "git submodule update --remote plugins/math"
 run "git status"
-info "Main repo sees submodule changed to new commit"
+info "Main repo sees the submodule pointing to a new commit"
+run "git diff --submodule=log"
+run "git commit -am 'chore: bump math plugin to v1.1'"
+success "The new plugin version is pinned in our history"
 pause
 
 announce "📦 5. Clone Workflow"

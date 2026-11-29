@@ -84,7 +84,10 @@ pause
 info "How to know what BOTH sides changed?"
 echo
 run "git merge --abort"
-run "git config merge.conflictstyle diff3"
+# zdiff3 (Git 2.35+) is diff3 without the lines both sides already agree on
+CONFLICT_STYLE=zdiff3
+git_at_least 2.35 || CONFLICT_STYLE=diff3
+run "git config merge.conflictstyle $CONFLICT_STYLE"
 run "git merge feature/discount-system" || true
 echo
 error "CONFLICT! Both features modified calculateTotal()"
@@ -100,9 +103,9 @@ warning "View the conflict: cat cart.js | grep -A 20 '<<<<<<'"
 pause
 
 # -------------------------
-announce "🔧 7. Understanding diff3 Conflict Style"
+announce "🔧 7. Understanding the $CONFLICT_STYLE Conflict Style"
 
-echo "Git is configured to use 'diff3' conflict style."
+echo "Git is configured to use '$CONFLICT_STYLE' conflict style."
 echo
 echo "This shows THREE versions:"
 echo "  1. HEAD (our changes) - tax calculation"
@@ -110,6 +113,8 @@ echo "  2. Common ancestor - original simple version"
 echo "  3. Incoming (their changes) - discount system"
 echo
 echo "This helps understand what BOTH sides changed!"
+echo
+echo "Tip: git checkout --conflict=$CONFLICT_STYLE cart.js re-displays the markers at any time"
 pause
 
 # -------------------------
@@ -251,7 +256,12 @@ pause
 # -------------------------
 announce "✅ 9. Complete the Merge"
 
-run "git add cart.js"
+if git_at_least 2.56; then
+  info "Git 2.56+: stage only the conflicted files, and refuse if markers are left"
+  run "git add --resolved"
+else
+  run "git add cart.js"
+fi
 run "git commit -m 'Merge discount system with tax calculation'"
 success "Merge completed successfully!"
 pause

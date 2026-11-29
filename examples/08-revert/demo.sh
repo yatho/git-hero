@@ -99,48 +99,28 @@ pause
 announce "🔄 7. Reverting Multiple Commits"
 
 info "Let's make some more changes to demonstrate..."
-cat > server.js << 'EOF'
-const express = require('express');
-const app = express();
-
-app.get('/', (req, res) => {
-  res.send('Hello World!');
-});
-
+# Add an endpoint just before "const PORT", keeping the rest of server.js intact
+add_endpoint() {
+  awk -v snippet="$1" '/^const PORT/ { while ((getline line < snippet) > 0) print line; close(snippet); print "" } { print }' server.js > server.js.tmp && mv server.js.tmp server.js
+}
+HEALTH_SNIPPET=$(mktemp); STATUS_SNIPPET=$(mktemp)
+cat > "$HEALTH_SNIPPET" << 'EOF'
 app.get('/health', (req, res) => {
   res.send('OK');
-});
-
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
 });
 EOF
-
-run "git add . && git commit -m 'Add health check endpoint'"
-pause
-
-cat > server.js << 'EOF'
-const express = require('express');
-const app = express();
-
-app.get('/', (req, res) => {
-  res.send('Hello World!');
-});
-
-app.get('/health', (req, res) => {
-  res.send('OK');
-});
-
+cat > "$STATUS_SNIPPET" << 'EOF'
 app.get('/status', (req, res) => {
   res.json({ status: 'running', uptime: process.uptime() });
 });
-
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
 EOF
+
+add_endpoint "$HEALTH_SNIPPET"
+run "git add . && git commit -m 'Add health check endpoint'"
+pause
+
+add_endpoint "$STATUS_SNIPPET"
+rm -f "$HEALTH_SNIPPET" "$STATUS_SNIPPET"
 
 run "git add . && git commit -m 'Add status endpoint'"
 pause

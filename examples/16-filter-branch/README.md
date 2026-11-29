@@ -1,6 +1,6 @@
 # 10 - Git Filter-Branch
 > Rewrite history to remove files
-**Time:** 4-5 minutes
+**Time:** about 5-8 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

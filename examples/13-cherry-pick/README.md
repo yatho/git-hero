@@ -1,6 +1,6 @@
 # 06 - Git Cherry-Pick
 > Select specific commits across branches
-**Time:** 3-4 minutes
+**Time:** about 2-3 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

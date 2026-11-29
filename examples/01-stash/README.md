@@ -1,6 +1,6 @@
 # 08 - Git Stash
 > Save work temporarily without commits
-**Time:** 3-4 minutes
+**Time:** about 4-6 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

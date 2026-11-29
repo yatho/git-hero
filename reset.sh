@@ -61,6 +61,14 @@ cd ../23-range-diff
 cd ../24-bundle
 ./reset.sh
 
+# Block 6: Investigation & safety
+cd ../25-archeology
+./reset.sh
+cd ../26-under-the-hood
+./reset.sh
+cd ../27-pushed-secret
+./reset.sh
+
 cd ../..
 
 echo ""

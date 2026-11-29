@@ -159,7 +159,13 @@ echo
 pause
 
 info "Features added to app.js by anyone except Demo User:"
-run "git log --oneline --grep='feat' --author='^((?!Demo User).*)$' --perl-regexp -- app.js"
+if git log -1 --perl-regexp --author='^(?!x)' > /dev/null 2>&1; then
+  run "git log --oneline --grep='feat' --author='^((?!Demo User).*)$' --perl-regexp -- app.js"
+else
+  warning "This Git was built without PCRE: --perl-regexp is not available here"
+  info "Same question, answered with --format and grep:"
+  run "git log --format='%h %an %s' --grep='feat' -- app.js | grep -v 'Demo User'"
+fi
 echo
 pause
 

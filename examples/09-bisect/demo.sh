@@ -28,7 +28,7 @@ announce "🔍 2. When Was It Working?"
 
 run "git log --oneline"
 echo
-info "We have 13 commits. v1.0.0 was working, v2.0.0 is broken."
+info "We have $(git rev-list --count HEAD) commits. v1.0.0 was working, v2.0.0 is broken."
 info "But which commit introduced the bug?"
 pause
 
@@ -89,8 +89,9 @@ pause
 # -------------------------
 announce "🔬 6. Examine the Culprit"
 
-info "Let's see what changed in the bad commit..."
-echo "git show <bad-commit-hash>"
+info "Bisect keeps the culprit in refs/bisect/bad until we reset:"
+run "git show refs/bisect/bad"
+info "Notice the commit message: a 'refactor' that was supposed to change nothing!"
 pause
 
 echo
@@ -104,7 +105,7 @@ pause
 # -------------------------
 announce "📊 7. Understanding the Power"
 
-echo "With 8 commits, bisect found the bug in just 3 tests!"
+echo "With $(git rev-list --count v1.0.0..main) commits to search, bisect needed only ~3 tests!"
 echo
 echo "Binary search efficiency:"
 echo "  • 8 commits   → ~3 tests  (log2(8))"
@@ -125,6 +126,8 @@ echo "Now you could fix the bug with:"
 echo "  • git revert <bad-commit>  (safe, keeps history)"
 echo "  • Create a new commit with the fix"
 echo "  • git rebase -i to remove the bad commit (rewrites history)"
+echo
+info "Git 2.56+: 'git bisect run' accepts --reset-when-found to clean up automatically (see git help bisect)"
 pause
 
 # End demo

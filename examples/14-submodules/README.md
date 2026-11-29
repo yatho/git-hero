@@ -1,6 +1,6 @@
 # 11 - Git Submodules
 > Version-pin external dependencies
-**Time:** 4-5 minutes
+**Time:** about 4-6 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

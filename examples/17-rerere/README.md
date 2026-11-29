@@ -1,6 +1,6 @@
 # 03 - Git Rerere
 > Reuse recorded conflict resolutions
-**Time:** 4-5 minutes
+**Time:** about 5-7 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

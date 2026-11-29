@@ -14,7 +14,7 @@ start_demo "Git Restore" "Modern way to restore files and working tree"
 announce "📋 1. Current State"
 
 info "Git restore is the modern replacement for git checkout for file operations"
-echo "Introduced in Git 2.23 (2019)"
+echo "Introduced in Git 2.23 (2019), no longer experimental since Git 2.51 (2025)"
 pause
 
 run "git log --oneline"
@@ -222,129 +222,37 @@ pause
 # -------------------------
 announce "🎨 10. Restore Patterns"
 
-info "Create some test files:"
-cat > test1.txt << 'EOF'
-test file 1
-EOF
-cat > test2.txt << 'EOF'
-test file 2
-EOF
-cat > data.json << 'EOF'
-{"test": true}
-EOF
-
-run "git status"
+info "Modify two JavaScript files and the JSON config:"
+echo "// temporary debug" >> utils.js
+echo "// temporary debug" >> app.js
+echo " " >> config.json
+run "git status --short"
 pause
 
-info "Restore only .txt files:"
-echo "$ git restore '*.txt'"
-echo "(Not running as files aren't tracked)"
+info "Restore only the .js files (quote the pattern so Git expands it, not the shell):"
+run "git restore '*.js'"
+run "git status --short"
+success "Only config.json is still modified"
+run "git restore ."
 pause
-
-info "Restore specific directory:"
-echo "$ git restore src/"
-pause
-
-# Clean up test files
-rm -f test1.txt test2.txt data.json
 
 # -------------------------
 announce "🆚 11. Restore vs Checkout vs Reset"
 
-echo "┌──────────────────┬────────────┬────────────┬────────────┐"
-echo "│ Task             │ restore    │ checkout   │ reset      │"
-echo "├──────────────────┼────────────┼────────────┼────────────┤"
-echo "│ Discard changes  │ ✅ restore │ checkout   │ reset --hard│"
-echo "│ Unstage file     │ ✅ --staged│ reset HEAD │ reset HEAD │"
-echo "│ Modern/clear     │ ✅ YES     │ Confusing  │ Powerful   │"
-echo "│ Switch branch    │ ❌ NO      │ YES*       │ ❌ NO      │"
-echo "└──────────────────┴────────────┴────────────┴────────────┘"
+echo "┌───────────────────┬────────────────────┬───────────────────┬────────────────────┐"
+echo "│ Task              │ restore            │ checkout          │ reset              │"
+echo "├───────────────────┼────────────────────┼───────────────────┼────────────────────┤"
+echo "│ Discard changes   │ restore <file>     │ checkout -- <f>   │ reset --hard (*)   │"
+echo "│ Unstage a file    │ restore --staged   │ -                 │ reset HEAD <f>     │"
+echo "│ Switch branch     │ no: git switch     │ yes               │ no                 │"
+echo "│ Clear intent      │ yes                │ overloaded        │ powerful, risky    │"
+echo "└───────────────────┴────────────────────┴───────────────────┴────────────────────┘"
 echo
-echo "* Use 'git switch' for switching branches (also modern)"
+echo "(*) reset --hard discards ALL files, not just one"
+echo
+info "More patterns, options and scenarios: see README.md"
 pause
 
-# -------------------------
-announce "📝 12. Common Restore Patterns"
-
-echo "# Discard changes in working directory"
-echo "$ git restore <file>"
-echo "$ git restore ."
-echo
-echo "# Unstage file (keep changes in working directory)"
-echo "$ git restore --staged <file>"
-echo
-echo "# Discard all changes (staged and unstaged)"
-echo "$ git restore --source=HEAD --staged --worktree <file>"
-echo
-echo "# Restore from specific commit"
-echo "$ git restore --source=<commit> <file>"
-echo "$ git restore --source=HEAD~2 config.json"
-echo
-echo "# Restore from specific branch"
-echo "$ git restore --source=main <file>"
-pause
-
-# -------------------------
-announce "⚡ 13. Restore Options"
-
-echo "Key options:"
-echo
-echo "  --source=<tree>    Restore from specific commit/branch"
-echo "  --staged (-S)      Restore staging area (unstage)"
-echo "  --worktree (-W)    Restore working tree (default)"
-echo "  -p, --patch        Interactive restore (choose hunks)"
-echo
-pause
-
-# -------------------------
-announce "🎯 14. Practical Examples"
-
-echo "Scenario 1: Accidentally staged wrong file"
-echo "  $ git restore --staged unwanted.txt"
-echo
-echo "Scenario 2: Want to discard all local changes"
-echo "  $ git restore ."
-echo
-echo "Scenario 3: Get file from another branch"
-echo "  $ git restore --source=feature-branch -- config.json"
-echo
-echo "Scenario 4: Undo staging but keep changes"
-echo "  $ git restore --staged ."
-echo
-echo "Scenario 5: Go back to version from 3 commits ago"
-echo "  $ git restore --source=HEAD~3 oldfile.js"
-pause
-
-# -------------------------
-announce "💡 15. Best Practices"
-
-echo "✅ Use restore for file operations (not checkout)"
-echo "✅ Use --staged to unstage (clearer than reset HEAD)"
-echo "✅ Always check git status before restoring"
-echo "✅ Use --source to be explicit about restore source"
-echo "✅ Consider using -p for interactive restore"
-echo "✅ Remember: restore only affects files, not commits"
-pause
-
-# -------------------------
-announce "🔧 16. Migration from Old Commands"
-
-echo "Old way → New way"
-echo
-echo "git checkout -- <file>"
-echo "  → git restore <file>"
-echo
-echo "git checkout <branch> -- <file>"
-echo "  → git restore --source=<branch> <file>"
-echo
-echo "git reset HEAD <file>"
-echo "  → git restore --staged <file>"
-echo
-echo "git checkout <branch>"
-echo "  → git switch <branch>"
-pause
-
-# End demo
 end_demo \
   "git restore is the modern way to restore files" \
   "git restore <file> discards working directory changes" \

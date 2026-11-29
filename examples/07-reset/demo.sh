@@ -136,9 +136,12 @@ echo "They're in the reflog for ~90 days:"
 run "git reflog"
 pause
 
-info "To recover, find the commit hash and reset to it:"
-echo "$ git reset --hard <commit-hash>"
+info "Even faster: Git saves the previous position of HEAD in ORIG_HEAD"
+run "git reset --hard ORIG_HEAD"
+run "git log --oneline"
+success "The commit we destroyed with --hard is back!"
 echo
+info "For older positions: find the hash in the reflog, then git reset --hard <hash>"
 success "The reflog is your safety net!"
 pause
 

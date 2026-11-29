@@ -2,7 +2,7 @@
 
 > Find the commit that introduced a bug using binary search
 
-**Presentation Time:** 3-4 minutes
+**Time:** about 7-11 minutes on stage (estimate: time it in rehearsal)
 
 ## What You'll Learn
 

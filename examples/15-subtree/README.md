@@ -1,6 +1,6 @@
 # 12 - Git Subtree
 > Simpler alternative to submodules
-**Time:** 4-5 minutes
+**Time:** about 3-5 minutes on stage (estimate: time it in rehearsal)
 
 ## Quick Start
 ```bash

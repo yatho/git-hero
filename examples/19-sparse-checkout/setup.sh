@@ -8,7 +8,7 @@ mkdir monorepo-demo
 cd monorepo-demo
 
 # Initialize git repository
-git init
+git init -b main
 git config user.name "Demo User"
 git config user.email "yann-thomas@demo.fr"
 

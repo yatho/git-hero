@@ -2,7 +2,7 @@
 
 > Understand and resolve merge conflicts effectively
 
-**Presentation Time:** 3-4 minutes
+**Time:** about 8-13 minutes on stage (estimate: time it in rehearsal)
 
 ## What You'll Learn
 

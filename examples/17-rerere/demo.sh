@@ -15,12 +15,14 @@ warning "Conflict! Imperial vs Metric units + different display text!"
 run "git merge --abort"
 pause
 
-announce "💡 3. Enable Rerere"
+announce "💡 2. Enable Rerere"
 run "git config rerere.enabled true"
+run "git config rerere.autoUpdate true"
 info "Rerere = Reuse Recorded Resolution"
+info "autoUpdate also stages the files it resolved"
 pause
 
-announce "🔧 2. Resolve Conflict Once"
+announce "🔧 3. Resolve Conflict Once"
 run "git merge feature/nutritional-info" || true
 cat > recipes.js << 'EOF'
 #!/usr/bin/env node
@@ -41,11 +43,15 @@ run "git commit -m 'Merge nutritional info with imperial units'"
 info "Rerere recorded this resolution!"
 pause
 
-announce "✨ 3. Magic: Auto-Resolution"
+announce "✨ 4. Magic: Auto-Resolution"
 run "git reset --hard HEAD~1"
 run "git merge feature/nutritional-info"
-success "Rerere auto-resolved the conflict!"
-run "git diff HEAD"
+warning "Git still says CONFLICT... but read the line below it:"
+info "\"Staged 'recipes.js' using previous resolution.\""
+run "git status --short"
+success "Rerere auto-resolved and staged the file: no conflict markers left"
+run "git diff --cached HEAD --stat"
+run "git commit --no-edit"
 pause
 
 end_demo \
