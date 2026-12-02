@@ -262,6 +262,7 @@ if git_at_least 2.56; then
 else
   run "git add cart.js"
 fi
+run "git status"
 run "git commit -m 'Merge discount system with tax calculation'"
 success "Merge completed successfully!"
 pause

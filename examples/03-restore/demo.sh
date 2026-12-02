@@ -130,6 +130,7 @@ info "Restore working directory from staging area (not HEAD):"
 run "git restore utils.js"
 pause
 
+run "git status"
 run "git diff --staged"
 echo
 success "Working directory matches staging area!"
