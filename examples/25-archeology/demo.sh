@@ -32,11 +32,11 @@ pause
 
 announce "🙋 5. Blame... the Right Person"
 run "git blame -L :calculateTotal src/cart.js"
-warning "Alice did not write those lines: she only re-indented them!"
+warning "Bob did not write the loop: his commit only re-indented it!"
 pause
 info "-w ignores whitespace changes"
 run "git blame -w -L :calculateTotal src/cart.js"
-success "Now we see who really wrote each line"
+success "Alice wrote the loop, Bob the discount, Chloé the Math.round"
 pause
 
 announce "🚚 6. Code That Moved Between Files"

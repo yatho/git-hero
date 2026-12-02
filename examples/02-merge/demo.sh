@@ -28,26 +28,26 @@ run "git log --oneline --all --graph --decorate"
 pause
 
 # -------------------------
-announce "✅ 3. Test Both Features Independently"
+# announce "✅ 3. Test Both Features Independently"
 
-info "Testing tax calculation feature..."
-run "git switch feature/tax-calculation"
-echo
-warning "Run the app to see tax in action:"
-run "node cart.js"
-echo
-pause
+# info "Testing tax calculation feature..."
+# run "git switch feature/tax-calculation"
+# echo
+# warning "Run the app to see tax in action:"
+# run "node cart.js"
+# echo
+# pause
 
-info "Testing discount system feature..."
-run "git switch feature/discount-system"
-echo
-warning "Run the app to see discounts in action:"
-run "node cart.js"
-echo
-pause
+# info "Testing discount system feature..."
+# run "git switch feature/discount-system"
+# echo
+# warning "Run the app to see discounts in action:"
+# run "node cart.js"
+# echo
+# pause
 
 # -------------------------
-announce "🔀 4. Merge Tax Feature (Easy - No Conflict)"
+announce "🔀 3. Merge Tax Feature (Easy - No Conflict)"
 
 run "git switch main"
 run "git merge feature/tax-calculation -m 'Merge tax calculation feature'"
@@ -55,7 +55,7 @@ success "Tax feature merged successfully!"
 pause
 
 # -------------------------
-announce "⚠️  5. Merge Discount Feature (CONFLICT!)"
+announce "⚠️  4. Merge Discount Feature (CONFLICT!)"
 
 info "Now let's try to merge the discount feature..."
 echo
@@ -65,7 +65,7 @@ error "CONFLICT! Both features modified calculateTotal()"
 pause
 
 # -------------------------
-announce "🔍 6. Examine the Conflict"
+announce "🔍 5. Examine the Conflict"
 
 run "git status"
 pause
@@ -103,7 +103,7 @@ warning "View the conflict: cat cart.js | grep -A 20 '<<<<<<'"
 pause
 
 # -------------------------
-announce "🔧 7. Understanding the $CONFLICT_STYLE Conflict Style"
+announce "🔧 6. Understanding the $CONFLICT_STYLE Conflict Style"
 
 echo "Git is configured to use '$CONFLICT_STYLE' conflict style."
 echo
@@ -118,7 +118,7 @@ echo "Tip: git checkout --conflict=$CONFLICT_STYLE cart.js re-displays the marke
 pause
 
 # -------------------------
-announce "✏️  8. Resolve the Conflict"
+announce "✏️  7. Resolve the Conflict"
 
 echo "We need to manually edit cart.js to include BOTH features:"
 echo
@@ -254,7 +254,7 @@ success "Conflict resolved! Both features are now integrated."
 pause
 
 # -------------------------
-announce "✅ 9. Complete the Merge"
+announce "✅ 8. Complete the Merge"
 
 if git_at_least 2.56; then
   info "Git 2.56+: stage only the conflicted files, and refuse if markers are left"

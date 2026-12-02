@@ -111,7 +111,8 @@ EOF
 git add src
 commit_as "$BOB" "$BOB_MAIL" "2026-02-02 11:00:00" "refactor: extract formatPrice to its own module"
 
-# 5. Alice re-indents everything with 4 spaces (whitespace only)
+# 5. Bob re-indents everything with 4 spaces (whitespace only)
+#    Must NOT be the original author (Alice), or blame -w would show the same person
 cat > src/cart.js << 'EOF'
 #!/usr/bin/env node
 // Shopping cart
@@ -134,7 +135,7 @@ const cart = [
 console.log('Total: ' + formatPrice(calculateTotal(cart)));
 EOF
 git add src/cart.js
-commit_as "$ALICE" "$ALICE_MAIL" "2026-02-10 16:45:00" "style: reindent with 4 spaces"
+commit_as "$BOB" "$BOB_MAIL" "2026-02-10 16:45:00" "style: reindent with 4 spaces"
 
 # 6. Bob adds discount codes
 cat > src/cart.js << 'EOF'

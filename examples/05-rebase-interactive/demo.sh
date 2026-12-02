@@ -78,10 +78,10 @@ run "git log --oneline --graph --all"
 success "Now, you have readable commit history!"
 pause
 
-announce "🧪 6. Bonus: Test Every Commit"
-info "--exec runs a command after each commit (tests, build...); the rebase stops on the first failure"
-run "git rebase --exec 'node todo.js' --root"
-pause
+# announce "🧪 6. Bonus: Test Every Commit"
+# info "--exec runs a command after each commit (tests, build...); the rebase stops on the first failure"
+# run "git rebase --exec 'node todo.js' --root"
+# pause
 
 end_demo \
   "Interactive rebase cleans commit history" \
