@@ -53,7 +53,7 @@ success "Nothing left in our refs"
 pause
 
 announce "🕳️  6. But the Server Still Has It"
-run "git -C origin.git cat-file -p $LEAK_SHA:config/.env"
+run "git --git-dir=origin.git cat-file -p $LEAK_SHA:config/.env"
 warning "The old commit is unreferenced, not deleted. On a forge it can stay reachable by its hash"
 warning "(forks, pull requests, caches): that's why step zero is revoking the key"
 pause
